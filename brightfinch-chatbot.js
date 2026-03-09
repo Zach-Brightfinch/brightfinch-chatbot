@@ -13,7 +13,7 @@
   var style = document.createElement('style');
   style.textContent = `@font-face {
     font-family: 'Bricolage Grotesque';
-    src: url('BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf') format('truetype');
+    src: url('https://zach-brightfinch.github.io/brightfinch-chatbot/BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf') format('truetype');
     font-weight: 100 900;
     font-display: swap;
   }
