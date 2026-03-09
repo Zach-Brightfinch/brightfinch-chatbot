@@ -1,6 +1,35 @@
 (function() {
   "use strict";
-  
+
+  // ── Iframe breakout: if we're inside an iframe, try to inject into the parent page ──
+  try {
+    if (window !== window.parent && window.parent.document) {
+      // We're in an iframe and have access to the parent document
+      if (!window.parent.__bfChatLoaded) {
+        window.parent.__bfChatLoaded = true;
+        // Get the URL of this script so we can re-inject it into the parent
+        var scripts = document.querySelectorAll('script[src]');
+        var thisScript = null;
+        for (var i = 0; i < scripts.length; i++) {
+          if (scripts[i].src && scripts[i].src.indexOf('brightfinch-chatbot') !== -1) {
+            thisScript = scripts[i].src;
+            break;
+          }
+        }
+        if (thisScript) {
+          var parentDoc = window.parent.document;
+          var s = parentDoc.createElement('script');
+          s.src = thisScript;
+          parentDoc.body.appendChild(s);
+        }
+        return; // Stop execution in the iframe context
+      }
+      return; // Already loaded in parent
+    }
+  } catch(e) {
+    // Cross-origin iframe — can't access parent, so just run inside the iframe
+  }
+
   // ── Prevent double-loading ──
   if (window.__bfChatLoaded) return;
   window.__bfChatLoaded = true;
