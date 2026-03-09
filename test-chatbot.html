@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brightfinch - Test Page</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    color: #333;
+  }
+  h1 { color: #c41230; }
+  p { line-height: 1.6; }
+  .note {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 24px 0;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>Brightfinch Chatbot - Test Page</h1>
+<p>This page simulates your website homepage. The chatbot widget should auto-open after 2 seconds.</p>
+<p>On non-homepage URLs, the red launcher button will appear in the bottom-right but won't auto-open.</p>
+
+<div class="note">
+  <strong>To deploy on your GoDaddy site:</strong>
+  <ol>
+    <li>Host <code>brightfinch-chatbot.js</code> and <code>BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf</code> somewhere publicly accessible (e.g. GitHub Pages, Netlify, Cloudflare Pages)</li>
+    <li>Update the <code>@font-face src</code> URL inside the JS file to point to the hosted font file</li>
+    <li>In GoDaddy Website Builder, go to <strong>Settings &gt; Custom Code</strong> (or add an HTML section)</li>
+    <li>Paste: <code>&lt;script src="https://your-host.com/brightfinch-chatbot.js"&gt;&lt;/script&gt;</code></li>
+    <li>Publish your site</li>
+  </ol>
+</div>
+
+<!-- This single line is all you need to add to your site -->
+<script src="brightfinch-chatbot.js"></script>
+
+</body>
+</html>
