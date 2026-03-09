@@ -42,7 +42,7 @@
   var style = document.createElement('style');
   style.textContent = `@font-face {
     font-family: 'Bricolage Grotesque';
-    src: url('https://zach-brightfinch.github.io/brightfinch-chatbot/BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf') format('truetype');
+    src: url('BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf') format('truetype');
     font-weight: 100 900;
     font-display: swap;
   }
@@ -589,9 +589,14 @@
   // Auto-open for demo
   
 
-  // Auto-open on homepage only (path is "/" or "/index.html" or similar)
+  // Auto-open on homepage only
   var path = window.location.pathname;
+  var host = window.location.hostname;
   var isHomepage = (path === '/' || path === '/index.html' || path === '/index.htm' || path === '/home' || path === '');
+  // Also match if we're on the root of brightfinch.com specifically
+  if (host.indexOf('brightfinch.com') !== -1) {
+    isHomepage = isHomepage || path === '' || path === '/';
+  }
   if (isHomepage) {
     setTimeout(function() { if (!isOpen) launcher.click(); }, 2000);
   }
